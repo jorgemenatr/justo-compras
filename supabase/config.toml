@@ -1,0 +1,16 @@
+# Configuración mínima para la Supabase CLI.
+project_id = "justo-compras"
+
+[auth]
+# Registro público desactivado: los usuarios solo los crea un admin.
+enable_signup = false
+
+[auth.email]
+enable_signup = false
+
+[functions.login-pin]
+# La autenticación es el PIN; se llama con la anon key.
+verify_jwt = false
+
+[functions.admin-usuarios]
+verify_jwt = true
