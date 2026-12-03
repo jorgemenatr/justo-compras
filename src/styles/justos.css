@@ -1,0 +1,48 @@
+/* Copia literal de design-system/components/bundle.css (handoff), sin el @import de
+   Google Fonts: las fuentes se cargan con <link> en index.html. No renombrar clases. */
+
+body { margin: 0; font-family: var(--font-sans); background: var(--paper); color: var(--ink); }
+.js-row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; padding: var(--space-6); }
+.js-stack { display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-6); max-width: 520px; }
+.js-display { font-family: var(--font-display); font-variation-settings: "SOFT" 100; }
+
+/* Button */
+.js-btn { font-family: var(--font-mono); font-weight: 500; text-transform: uppercase; letter-spacing: .08em; border: var(--stroke-line) solid transparent; border-radius: var(--radius-pill); cursor: pointer; display: inline-flex; align-items: center; gap: var(--space-2); }
+.js-btn-md { font-size: 13px; height: 40px; padding: 0 var(--space-6); }
+.js-btn-sm { font-size: 12px; height: 32px; padding: 0 var(--space-4); }
+.js-btn-primary { background: var(--justo-red); color: var(--on-red); }
+.js-btn-studio { background: var(--studio-blue); color: var(--on-studio); }
+.js-btn-secondary { background: transparent; color: var(--awning-blue); border-color: var(--awning-blue); }
+.js-btn:hover { filter: brightness(1.06); }
+.js-btn:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--focus-ring); }
+.js-btn:disabled { opacity: .45; cursor: not-allowed; }
+
+/* Badge */
+.js-badge { display: inline-block; font-family: var(--font-mono); font-size: 11px; line-height: 20px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; padding: 0 var(--space-2); border-radius: var(--radius-sm); }
+.js-badge-red { background: var(--justo-red); color: var(--on-red); }
+.js-badge-blue { background: transparent; color: var(--awning-blue); box-shadow: inset 0 0 0 var(--stroke-hair) var(--awning-blue); }
+.js-badge-pink { background: var(--cap-pink); color: #1A1714; }
+.js-badge-olive { background: var(--cap-olive); color: var(--on-olive); }
+
+/* Stamp — píldora horizontal */
+.js-stamp { height: 32px; padding: 0 var(--space-4); border-radius: var(--radius-pill); border: var(--stroke-stamp) solid currentColor; color: var(--justo-red); display: inline-flex; flex-direction: row; align-items: center; gap: var(--space-2); font-family: var(--font-mono); font-weight: 500; letter-spacing: .08em; text-transform: uppercase; line-height: 1; white-space: nowrap; box-sizing: border-box; }
+.js-stamp-top { font-size: 11px; }
+.js-stamp-dot { width: 4px; height: 4px; border-radius: var(--radius-pill); background: currentColor; }
+.js-stamp-main { font-size: 14px; }
+.js-stamp-blue { color: var(--awning-blue); }
+.js-stamp-lg { height: 44px; padding: 0 var(--space-6); gap: var(--space-3); }
+.js-stamp-lg .js-stamp-top { font-size: 13px; }
+.js-stamp-lg .js-stamp-main { font-size: 18px; }
+
+/* MenuItem */
+.js-menu { display: grid; grid-template-columns: 1fr auto; gap: var(--space-1) var(--space-4); padding: var(--space-4) 0; border-bottom: var(--stroke-hair) solid var(--line); }
+.js-menu-name { font-family: var(--font-display); font-variation-settings: "SOFT" 100; font-weight: 700; font-size: 24px; line-height: 1.15; color: var(--ink); display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; }
+.js-menu-price { font-family: var(--font-mono); font-size: 16px; font-weight: 500; color: var(--justo-red); align-self: start; padding-top: 4px; }
+.js-menu-desc { grid-column: 1 / -1; font-size: 14px; line-height: 20px; color: var(--ink-muted); margin: 0; max-width: 46ch; }
+
+/* InfoBlock */
+.js-info { display: inline-flex; flex-direction: column; gap: var(--space-2); padding: var(--space-6); background: var(--paper-raised); border-radius: var(--radius-md); box-shadow: var(--shadow-sticker); }
+.js-info-word { font-family: var(--font-display); font-variation-settings: "SOFT" 100; font-weight: 900; font-size: 48px; line-height: .95; letter-spacing: -.02em; color: var(--justo-red); margin: 0; }
+.js-info-tag { font-family: var(--font-mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--awning-blue); padding: var(--space-1) 0; border-top: var(--stroke-line) solid var(--awning-blue); border-bottom: var(--stroke-line) solid var(--awning-blue); }
+.js-info-foot { display: flex; align-items: flex-end; gap: var(--space-4); margin-top: var(--space-2); }
+.js-info-addr { font-family: var(--font-mono); font-size: 13px; line-height: 19px; letter-spacing: .06em; text-transform: uppercase; color: var(--justo-red); font-style: normal; }

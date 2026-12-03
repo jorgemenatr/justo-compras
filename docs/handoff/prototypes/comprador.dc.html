@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Justo's — Comprador</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/justos/tokens.css">
+<link rel="stylesheet" href="ds/justos/components/bundle.css">
+<script src="ds/justos/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&amp;family=DM+Mono:wght@400;500&amp;family=Fraunces:opsz,wght,SOFT@9..144,400..900,0..100&amp;display=swap">
+<style>
+body{margin:0}
+.disp{font-family:var(--font-display);font-variation-settings:"SOFT" 100;font-weight:800;letter-spacing:-.01em;margin:0}
+.lbl{font-family:var(--font-mono);font-size:12px;line-height:16px;font-weight:500;letter-spacing:.1em;text-transform:uppercase}
+.js-full{width:100%;justify-content:center;height:52px;font-size:14px}
+.icb{all:unset;cursor:pointer;box-sizing:border-box;width:44px;height:44px;border-radius:999px;display:flex;align-items:center;justify-content:center;color:var(--ink);flex:none}
+.icb:focus-visible,.hd:focus-visible,.sel:focus-visible,.chk:focus-within{outline:2px solid var(--focus-ring);outline-offset:2px}
+.hd{all:unset;box-sizing:border-box;cursor:pointer;width:100%;padding:16px;display:flex;flex-direction:column;gap:10px}
+.ord{background:var(--paper-raised);border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
+.ord.ok{border-color:var(--cap-olive)}
+.ord.open{border-color:var(--awning-blue);box-shadow:var(--shadow-sticker)}
+.sel{box-sizing:border-box;flex:1;min-width:0;height:44px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);font:500 13px/1 var(--font-sans);padding:0 10px}
+.chk{display:flex;align-items:center;gap:14px;padding:12px 16px;min-height:64px;box-sizing:border-box;cursor:pointer;border-bottom:1px solid var(--line)}
+.chk input{appearance:none;-webkit-appearance:none;margin:0;flex:none;width:28px;height:28px;border-radius:999px;border:2px solid var(--awning-blue);display:grid;place-items:center;cursor:pointer}
+.chk input:checked{background:var(--cap-olive);border-color:var(--cap-olive)}
+.chk input:checked::after{content:"";width:7px;height:13px;border:solid var(--on-olive);border-width:0 2.5px 2.5px 0;transform:translateY(-2px) rotate(45deg)}
+.js-stamp.js-stamp-onolive{color:var(--on-olive);flex:none}
+.done{opacity:.55;text-decoration:line-through}
+.bar{height:6px;border-radius:999px;background:var(--line);overflow:hidden}
+.fade{animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+</style>
+</helmet>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;background:var(--paper);color:var(--ink);font-family:var(--font-sans);display:flex;flex-direction:column">
+
+<sc-if value="{{isOrders}}" hint-placeholder-val="{{true}}">
+<div style="padding:20px 20px 14px;display:flex;flex-direction:column;gap:12px;border-bottom:1px solid var(--line)">
+  <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:12px">
+    <div>
+      <div class="lbl" style="color:var(--ink-muted)">Comprador · Hoy, jue 3 dic</div>
+      <h1 class="disp" style="font-size:32px;line-height:1.05;font-weight:900;color:var(--justo-red)">Pedidos</h1>
+    </div>
+    <div style="font:500 14px/20px var(--font-mono);color:var(--awning-blue);padding-bottom:4px">{{approvedCount}}/{{orderCount}} aprobados</div>
+  </div>
+  <div class="bar"><div style="height:100%;width:{{approvedPct}};background:var(--cap-olive);border-radius:999px"></div></div>
+</div>
+<div style="flex:1;overflow-y:auto;padding:16px 16px 140px;display:flex;flex-direction:column;gap:12px">
+  <sc-for list="{{orders}}" as="o" hint-placeholder-count="4">
+    <article class="{{o.cls}}">
+      <button class="hd" onClick="{{o.toggle}}" aria-expanded="{{o.open}}">
+        <span style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+          <span class="lbl" style="color:var(--awning-blue)">{{o.dept}}</span>
+          <sc-if value="{{o.isOk}}" hint-placeholder-val="{{false}}"><x-import component-from-global-scope="Justos.Badge" tone="olive">Aprobado</x-import></sc-if>
+          <sc-if value="{{o.isEdited}}" hint-placeholder-val="{{false}}"><x-import component-from-global-scope="Justos.Badge" tone="blue">Editado</x-import></sc-if>
+          <sc-if value="{{o.isPending}}" hint-placeholder-val="{{true}}"><x-import component-from-global-scope="Justos.Badge" tone="pink">Por revisar</x-import></sc-if>
+        </span>
+        <span style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+          <span class="disp" style="font-size:24px;line-height:1.1;font-weight:800">{{o.user}}</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:rotate({{o.rot}});transition:transform .2s;color:var(--ink-muted)"><path d="m6 9 6 6 6-6"/></svg>
+        </span>
+        <span style="display:flex;gap:16px;font:400 13px/18px var(--font-mono);color:var(--ink-muted)">
+          <span>{{o.when}}</span><span>·</span><span style="color:var(--justo-red);font-weight:500">{{o.totalLabel}}</span>
+        </span>
+      </button>
+      <sc-if value="{{o.open}}" hint-placeholder-val="{{false}}">
+      <div class="fade" style="border-top:1px dashed var(--line);padding:4px 16px 16px;display:flex;flex-direction:column">
+        <sc-for list="{{o.items}}" as="it" hint-placeholder-count="3">
+          <div style="padding:12px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:8px">
+            <div style="display:flex;align-items:center;gap:8px">
+              <div style="flex:1;min-width:0">
+                <div class="{{it.nameCls}}" style="font:600 16px/22px var(--font-sans)">{{it.name}}</div>
+                <sc-if value="{{it.hasNote}}" hint-placeholder-val="{{false}}"><div style="font-size:13px;line-height:18px;color:var(--ink-muted)">“{{it.note}}”</div></sc-if>
+              </div>
+              <sc-if value="{{it.live}}" hint-placeholder-val="{{true}}">
+                <sc-if value="{{o.editable}}" hint-placeholder-val="{{true}}">
+                  <button class="icb" onClick="{{it.remove}}" aria-label="Quitar {{it.name}}" style="color:var(--justo-red)"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 7V4h4v3M6 7l1 13h10l1-13"/></svg></button>
+                </sc-if>
+                <sc-if value="{{o.locked}}" hint-placeholder-val="{{false}}"><span style="font:500 14px/20px var(--font-mono);color:var(--justo-red)">{{it.qtyLabel}}</span></sc-if>
+              </sc-if>
+              <sc-if value="{{it.removed}}" hint-placeholder-val="{{false}}">
+                <sc-if value="{{o.editable}}" hint-placeholder-val="{{true}}"><button onClick="{{it.restore}}" style="all:unset;cursor:pointer;min-height:44px;display:flex;align-items:center;font:500 12px/1 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--awning-blue);text-decoration:underline">Deshacer</button></sc-if>
+              </sc-if>
+            </div>
+            <sc-if value="{{it.editRow}}" hint-placeholder-val="{{true}}">
+            <div style="display:flex;align-items:center;gap:8px">
+              <div style="display:flex;align-items:center;border:1.5px solid var(--line);border-radius:999px;background:var(--paper)">
+                <button class="icb" onClick="{{it.minus}}" aria-label="Menos {{it.name}}" style="color:var(--awning-blue)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+                <span style="min-width:64px;text-align:center;font:500 14px/20px var(--font-mono);color:var(--justo-red)">{{it.qtyLabel}}</span>
+                <button class="icb" onClick="{{it.plus}}" aria-label="Más {{it.name}}" style="color:var(--awning-blue)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+              </div>
+              <select class="sel" aria-label="Proveedor de {{it.name}}" value="{{it.sup}}" onChange="{{it.onSup}}">
+                <sc-for list="{{suppliers}}" as="s" hint-placeholder-count="5"><option value="{{s}}">{{s}}</option></sc-for>
+              </select>
+            </div>
+            </sc-if>
+            <sc-if value="{{it.showSup}}" hint-placeholder-val="{{false}}"><div class="lbl" style="font-size:11px;color:var(--awning-blue)">{{it.sup}}</div></sc-if>
+          </div>
+        </sc-for>
+        <div style="padding-top:14px">
+          <sc-if value="{{o.editable}}" hint-placeholder-val="{{true}}">
+            <x-import component-from-global-scope="Justos.Button" class-name="js-full" on-click="{{o.approve}}">{{o.approveLabel}}</x-import>
+          </sc-if>
+          <sc-if value="{{o.locked}}" hint-placeholder-val="{{false}}">
+            <x-import component-from-global-scope="Justos.Button" variant="secondary" class-name="js-full" on-click="{{o.reopen}}">Reabrir para editar</x-import>
+          </sc-if>
+        </div>
+      </div>
+      </sc-if>
+    </article>
+  </sc-for>
+</div>
+<div style="position:absolute;left:0;right:0;bottom:0;padding:14px 20px 28px;background:var(--paper);border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px">
+  <sc-if value="{{allOk}}" hint-placeholder-val="{{false}}">
+    <x-import component-from-global-scope="Justos.Button" class-name="js-full" on-click="{{generate}}">Generar lista de compra</x-import>
+    <p style="margin:0;text-align:center;font-size:13px;color:var(--ink-muted)">Todos los pedidos están aprobados.</p>
+  </sc-if>
+  <sc-if value="{{notAllOk}}" hint-placeholder-val="{{true}}">
+    <x-import component-from-global-scope="Justos.Button" class-name="js-full" disabled="{{true}}">Generar lista de compra</x-import>
+    <p style="margin:0;text-align:center;font-size:13px;color:var(--ink-muted)">Aprueba {{pendingLabel}} para continuar.</p>
+  </sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{isList}}" hint-placeholder-val="{{false}}">
+<div style="padding:16px 20px 14px;display:flex;flex-direction:column;gap:12px;border-bottom:1px solid var(--line)">
+  <div style="display:flex;align-items:center;gap:8px">
+    <button class="icb" onClick="{{back}}" aria-label="Volver a pedidos"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div style="flex:1">
+      <div class="lbl" style="color:var(--ink-muted)">{{listMeta}}</div>
+      <h1 class="disp" style="font-size:30px;line-height:1.05;font-weight:900;color:var(--justo-red)">Lista de compra</h1>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;gap:12px">
+    <div class="bar" style="flex:1"><div style="height:100%;width:{{gotPct}};background:var(--cap-olive);border-radius:999px;transition:width .3s"></div></div>
+    <span style="font:500 13px/18px var(--font-mono);color:var(--ink)">{{gotLabel}}</span>
+  </div>
+</div>
+<div style="flex:1;overflow-y:auto;padding:16px 16px 40px;display:flex;flex-direction:column;gap:20px">
+  <sc-if value="{{allGot}}" hint-placeholder-val="{{false}}">
+    <div class="fade" style="display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:12px;background:var(--cap-olive);color:var(--on-olive)">
+      <x-import component-from-global-scope="Justos.Stamp" class-name="js-stamp-onolive" top="Compra">Completa</x-import>
+      <span style="font-size:15px;line-height:20px">Ya tienes todo. Buen viaje de regreso.</span>
+    </div>
+  </sc-if>
+  <sc-for list="{{groups}}" as="g" hint-placeholder-count="3">
+    <section style="display:flex;flex-direction:column;gap:8px">
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:0 4px">
+        <h2 class="disp" style="font-size:22px;line-height:1.15;font-weight:800;color:var(--awning-blue)">{{g.supplier}}</h2>
+        <span style="font:500 13px/18px var(--font-mono);color:{{g.countColor}}">{{g.count}}</span>
+      </div>
+      <div style="background:var(--paper-raised);border:1.5px solid var(--line);border-radius:12px;overflow:hidden">
+        <sc-for list="{{g.items}}" as="it" hint-placeholder-count="3">
+          <label class="chk">
+            <input type="checkbox" checked="{{it.got}}" onChange="{{it.toggle}}" aria-label="{{it.name}}, {{it.qtyLabel}}">
+            <span class="{{it.cls}}" style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px">
+              <span style="font:600 16px/22px var(--font-sans)">{{it.name}}</span>
+              <span style="font-size:12px;line-height:16px;color:var(--ink-muted)">{{it.who}}</span>
+            </span>
+            <span class="{{it.cls}}" style="font:500 15px/20px var(--font-mono);color:var(--justo-red);white-space:nowrap">{{it.qtyLabel}}</span>
+          </label>
+        </sc-for>
+      </div>
+    </section>
+  </sc-for>
+</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"start":{"editor":"enum","options":["orders","open","allok","list"],"default":"orders"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  catalog() {
+    const M = 'Mercado Lucas de Gálvez', P = 'Panadería La Espiga', A = 'Abarrotes Ruiz', C = 'Carnes Selectas', K = 'Costco';
+    const L = [['tomate','Tomate','kg',M,.5],['cilantro','Cilantro','manojo',M,1],['cebolla','Cebolla morada','kg',M,.5],['aguacate','Aguacate','kg',M,.5],['limon','Limón','kg',M,.5],
+      ['pan','Pan baguette','pza',P,1],['harina','Harina','kg',A,1],['sal','Sal de mar','kg',A,1],['aceite','Aceite de oliva','L',A,1],
+      ['jamon','Jamón de pavo','kg',C,.5],['brie','Queso brie','kg',C,.5],['cafe','Café en grano','kg',K,1],['leche','Leche entera','L',K,1],['servilletas','Servilletas','paq',K,1]];
+    const o = {}; L.forEach(r => { o[r[0]] = { n: r[1], u: r[2], s: r[3], st: r[4] }; });
+    return { byId: o, suppliers: [M, P, A, C, K] };
+  }
+  seed() {
+    const { byId } = this.catalog();
+    const it = (pid, qty, note) => ({ pid, qty, note: note || '', sup: byId[pid].s, removed: false });
+    const orders = [
+      { id: 'o1', user: 'Ana López', dept: 'Cocina', when: 'Hoy · 9:12 a. m.', items: [it('tomate', 2, 'Bien rojos, para salsa'), it('cilantro', 3), it('cebolla', 1.5), it('aguacate', 2), it('jamon', 1.5, 'Rebanado delgado'), it('brie', 1)] },
+      { id: 'o2', user: 'Luis Pech', dept: 'Panadería', when: 'Hoy · 8:40 a. m.', items: [it('harina', 10), it('sal', 2), it('aceite', 2)] },
+      { id: 'o3', user: 'Marco Chan', dept: 'Barra', when: 'Hoy · 10:05 a. m.', items: [it('limon', 3), it('cafe', 2, 'Tueste medio'), it('leche', 12)] },
+      { id: 'o4', user: 'Sofía Canul', dept: 'Meseros', when: 'Hoy · 10:30 a. m.', items: [it('servilletas', 4), it('limon', 1)] }
+    ].map(o => ({ ...o, approved: false, edited: false, open: false }));
+    const start = this.props.start ?? 'orders';
+    if (start === 'orders') { orders[1].approved = true; }
+    if (start === 'open') { orders[1].approved = true; const a = orders[0]; a.open = true; a.edited = true; a.items[0].qty = 3; a.items[4].sup = 'Costco'; a.items[5].removed = true; }
+    if (start === 'allok' || start === 'list') { orders.forEach(o => { o.approved = true; }); orders[0].edited = true; orders[0].items[5].removed = true; }
+    const checked = start === 'list' ? { 'Mercado Lucas de Gálvez|tomate': true, 'Mercado Lucas de Gálvez|cilantro': true, 'Mercado Lucas de Gálvez|limon': true, 'Costco|leche': true } : {};
+    return { screen: start === 'list' ? 'list' : 'orders', orders, checked };
+  }
+  st() { return this.state && this.state.ready ? this.state : this.seed(); }
+  set(p) { this.setState({ ...this.st(), ...p, ready: true }); }
+  fmt(n) { return String(Math.round(n * 100) / 100); }
+  renderVals() {
+    const s = this.st(), { byId, suppliers } = this.catalog();
+    const plural = (n, a, b) => n + ' ' + (n === 1 ? a : b);
+    const mapO = (oid, f) => this.set({ orders: s.orders.map(o => o.id === oid ? f(o) : o) });
+    const mapI = (oid, idx, patch) => mapO(oid, o => ({ ...o, edited: true, items: o.items.map((x, i) => i === idx ? { ...x, ...patch } : x) }));
+    const orders = s.orders.map(o => {
+      const live = o.items.filter(x => !x.removed);
+      const status = o.approved ? 'ok' : (o.edited ? 'ed' : 'p');
+      return {
+        user: o.user, dept: o.dept, when: o.when, open: o.open, rot: o.open ? '180deg' : '0deg',
+        cls: 'ord' + (o.open ? ' open' : (o.approved ? ' ok' : '')),
+        isOk: status === 'ok', isEdited: status === 'ed', isPending: status === 'p',
+        editable: !o.approved, locked: o.approved,
+        totalLabel: plural(live.length, 'producto', 'productos'),
+        approveLabel: o.edited ? 'Aprobar con cambios' : 'Aprobar pedido',
+        toggle: () => mapO(o.id, x => ({ ...x, open: !x.open })),
+        approve: () => mapO(o.id, x => ({ ...x, approved: true, open: false })),
+        reopen: () => mapO(o.id, x => ({ ...x, approved: false })),
+        items: o.items.map((x, i) => {
+          const p = byId[x.pid];
+          return { name: p.n, note: x.note, hasNote: !!x.note && !x.removed, sup: x.sup, qtyLabel: this.fmt(x.qty) + ' ' + p.u,
+            live: !x.removed, removed: x.removed, nameCls: x.removed ? 'done' : '',
+            editRow: !x.removed && !o.approved, showSup: !x.removed && o.approved,
+            remove: () => mapI(o.id, i, { removed: true }), restore: () => mapI(o.id, i, { removed: false }),
+            minus: () => mapI(o.id, i, { qty: Math.max(p.st, x.qty - p.st) }), plus: () => mapI(o.id, i, { qty: x.qty + p.st }),
+            onSup: e => mapI(o.id, i, { sup: e.target.value }) };
+        })
+      };
+    });
+    const ok = s.orders.filter(o => o.approved).length, n = s.orders.length, pend = n - ok;
+    const groups = [], idx = {};
+    s.orders.forEach(o => o.items.forEach(x => {
+      if (x.removed) return;
+      const key = x.sup + '|' + x.pid;
+      if (!idx[key]) { idx[key] = { key, pid: x.pid, sup: x.sup, qty: 0, who: [] }; }
+      idx[key].qty += x.qty; if (idx[key].who.indexOf(o.dept) < 0) idx[key].who.push(o.dept);
+    }));
+    let total = 0, got = 0;
+    suppliers.forEach(sup => {
+      const rows = Object.values(idx).filter(r => r.sup === sup);
+      if (!rows.length) return;
+      const g = rows.filter(r => s.checked[r.key]).length;
+      total += rows.length; got += g;
+      groups.push({ supplier: sup, count: g + ' / ' + rows.length, countColor: g === rows.length ? 'var(--cap-olive)' : 'var(--ink-muted)',
+        items: rows.map(r => { const p = byId[r.pid], on = !!s.checked[r.key];
+          return { name: p.n, qtyLabel: this.fmt(r.qty) + ' ' + p.u, who: 'Para ' + r.who.join(', '), got: on, cls: on ? 'done' : '',
+            toggle: () => this.set({ checked: { ...s.checked, [r.key]: !on } }) }; }) });
+    });
+    return {
+      isOrders: s.screen === 'orders', isList: s.screen === 'list', suppliers,
+      orders, orderCount: n, approvedCount: ok, approvedPct: (n ? ok / n * 100 : 0) + '%',
+      allOk: pend === 0, notAllOk: pend > 0, pendingLabel: pend === 1 ? 'el pedido restante' : 'los ' + pend + ' pedidos restantes',
+      generate: () => this.set({ screen: 'list' }), back: () => this.set({ screen: 'orders' }),
+      groups, listMeta: plural(n, 'pedido', 'pedidos') + ' · ' + plural(groups.length, 'proveedor', 'proveedores'),
+      gotLabel: got + ' de ' + total, gotPct: (total ? got / total * 100 : 0) + '%', allGot: total > 0 && got === total
+    };
+  }
+}
+</script>
+</body>
+</html>

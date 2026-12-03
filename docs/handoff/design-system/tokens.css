@@ -1,0 +1,65 @@
+/* Justo's — generated from tokens.json */
+:root, [data-theme="light"] {
+  --paper: #F5EFE3;
+  --paper-raised: #FFFBF3;
+  --line: #D9CFBE;
+  --ink: #1A1714;
+  --ink-muted: #5E554B;
+  --justo-red: #C8202A;
+  --on-red: #FFFBF3;
+  --awning-blue: #2E4FA0;
+  --studio-blue: #1D5FAE;
+  --on-studio: #FFFBF3;
+  --tomato: #EE4B33;
+  --cap-pink: #F3B9C9;
+  --cap-olive: #4F6644;
+  --on-olive: #FFFBF3;
+  --focus-ring: #2E4FA0;
+  --shadow-sticker: 0 1px 2px rgba(26,23,20,0.18), 0 8px 20px rgba(26,23,20,0.12);
+}
+[data-theme="dark"] {
+  --paper: #141210;
+  --paper-raised: #201C18;
+  --line: #3A332C;
+  --ink: #F5EFE3;
+  --ink-muted: #B5AA9B;
+  --justo-red: #F2585E;
+  --on-red: #141210;
+  --awning-blue: #8FA9E8;
+  --studio-blue: #4C8BD6;
+  --on-studio: #141210;
+  --tomato: #FF6B4F;
+  --cap-pink: #F3B9C9;
+  --cap-olive: #9DB38A;
+  --on-olive: #141210;
+  --focus-ring: #8FA9E8;
+  --shadow-sticker: 0 1px 2px rgba(0,0,0,0.5), 0 8px 20px rgba(0,0,0,0.4);
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --radius-sm: 4px;
+  --radius-md: 12px;
+  --radius-pill: 999px;
+  --stroke-hair: 1px;
+  --stroke-line: 1.5px;
+  --stroke-stamp: 2px;
+  --font-display: "Fraunces", "Cooper", Georgia, serif;
+  --font-sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "DM Mono", "Courier New", ui-monospace, monospace;
+}
+.display-xl { font-family: var(--font-display); font-size: 96px; line-height: 0.95; font-weight: 900; letter-spacing: -0.02em; }
+.display-lg { font-family: var(--font-display); font-size: 64px; line-height: 1; font-weight: 800; letter-spacing: -0.015em; }
+.heading { font-family: var(--font-display); font-size: 40px; line-height: 1.05; font-weight: 800; letter-spacing: -0.01em; }
+.title { font-family: var(--font-display); font-size: 26px; line-height: 1.15; font-weight: 700; }
+.label { font-family: var(--font-mono); font-size: 13px; line-height: 18px; font-weight: 500; letter-spacing: 0.1em; }
+.address { font-family: var(--font-mono); font-size: 14px; line-height: 20px; font-weight: 400; letter-spacing: 0.06em; }
+.body { font-family: var(--font-sans); font-size: 16px; line-height: 24px; font-weight: 400; }
+.body-sm { font-family: var(--font-sans); font-size: 14px; line-height: 20px; font-weight: 400; }
+.caption { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.02em; }

@@ -1,0 +1,11 @@
+/* Tailwind solo lo usan las pantallas provisionales (admin) que aún no se rediseñan.
+   Sus estilos van en capas, así que tokens.css y justos.css (sin capa) siempre ganan. */
+@import 'tailwindcss';
+
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+}
