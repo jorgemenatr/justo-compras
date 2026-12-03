@@ -12,12 +12,12 @@ type RespuestaError = {
 export class ErrorLogin extends Error {}
 
 /**
- * Valida el PIN con la Edge Function `login-pin` y canjea el token por una
- * sesión normal de Supabase (que queda guardada en el dispositivo).
+ * Valida nombre + PIN con la Edge Function `login-pin` y canjea el token por
+ * una sesión normal de Supabase (que queda guardada en el dispositivo).
  */
-export async function loginConPin(userId: string, pin: string): Promise<void> {
+export async function loginConPin(nombre: string, pin: string): Promise<void> {
   const { data, error } = await supabase.functions.invoke<{ token_hash: string }>('login-pin', {
-    body: { user_id: userId, pin },
+    body: { nombre: nombre.trim(), pin },
   })
 
   if (error) {
@@ -59,10 +59,10 @@ async function mensajeDeError(error: unknown): Promise<string> {
     const restantes = cuerpo.intentos_restantes
     if (typeof restantes === 'number') {
       return restantes === 1
-        ? 'PIN incorrecto. Te queda 1 intento.'
-        : `PIN incorrecto. Te quedan ${restantes} intentos.`
+        ? 'Nombre o PIN incorrecto. Te queda 1 intento.'
+        : `Nombre o PIN incorrecto. Te quedan ${restantes} intentos.`
     }
-    return 'PIN incorrecto.'
+    return 'Nombre o PIN incorrecto.'
   }
 
   return cuerpo.error ?? 'Ocurrió un error. Intenta de nuevo.'

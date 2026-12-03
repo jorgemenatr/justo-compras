@@ -10,7 +10,7 @@ export function Spinner({ className = 'size-6' }: { className?: string }) {
 
 export function PantallaCarga() {
   return (
-    <div className="flex min-h-dvh items-center justify-center text-emerald-600">
+    <div className="flex min-h-dvh items-center justify-center" style={{ color: "var(--justo-red)" }}>
       <Spinner className="size-10" />
     </div>
   )

@@ -6,17 +6,23 @@ y, cuando exista, `docs/vistas.md` (Parte 2: vistas y design system).
 ## Estado actual
 - [x] Fase 1 — rama `fase-1-base`: scaffold, Supabase, Edge Functions, login por PIN, guards por rol.
 - [x] Fase 2 — rama `fase-2-export` (sale de `fase-1-base`): `src/lib/export/` con tests.
-- [ ] Fase 3 — vistas. Crear la rama `fase-3-vistas` desde `fase-2-export`.
+- [ ] Fase 3 — vistas (rama `claude/serene-archimedes-02czcn`, sale de `fase-2-export`). Ver `docs/vistas.md`.
+  - [x] Design system portado (`src/components/justos`, `src/styles`).
+  - [x] Flujo 1 · empleado (login nombre+PIN, buscar, hoja, carrito, enviado) contra Supabase.
+  - [ ] Flujo 2 · comprador. [ ] Exportar lista (WhatsApp/Excel). [ ] Admin.
 - [ ] Fase 4 — PWA, `netlify.toml`, `keep-alive.yml`, README de setup.
 
 Nada está mergeado a `main` todavía (cada deploy a producción en Netlify gasta créditos).
 
 ## Supabase
 - Proyecto: `justo-compras`, ref `sjppyglxtpeqthuuuhgq`, región us-east-1.
-- Migraciones aplicadas: `esquema`, `seguridad`, `rpcs`, `advisors` (los archivos de `supabase/migrations/`).
+- Migraciones aplicadas: `esquema`, `seguridad`, `rpcs`, `advisors`, `pedidos` (los archivos de `supabase/migrations/`).
+  `pedidos` reemplazó compras/compra_items por pedidos/pedido_items (modelo del handoff de diseño).
   Cualquier cambio de esquema va como migración NUEVA, en el repo y aplicada al proyecto.
-- Seed aplicado (4 proveedores y 17 productos, con teléfonos ficticios). Sin usuarios todavía.
-- Edge Functions desplegadas: `login-pin` (verify_jwt=false) y `admin-usuarios` (verify_jwt=true).
+- Seed aplicado: datos de los prototipos (5 proveedores sin teléfono, 16 productos).
+- Usuarios demo con PIN 123456: Ana López, Luis Pech, Marco Chan, Sofía Canul (empleados) y Comprador Demo.
+- Edge Functions desplegadas: `login-pin` (verify_jwt=false; recibe `{ nombre, pin }`) y `admin-usuarios`
+  (verify_jwt=true; PIN de 6 dígitos, acepta `departamento`, 409 si el nombre ya existe).
 - Security advisors en cero. Volver a correrlos después de cada migración.
 - Los RPC con permisos elevados viven en el schema `private` (no expuesto); en `public` solo hay wrappers
   `security invoker`. `verificar_pin` y `establecer_pin` solo los ejecuta `service_role`.
@@ -24,6 +30,8 @@ Nada está mergeado a `main` todavía (cada deploy a producción en Netlify gast
 
 ## Convenciones
 - UI en español de México; fechas con los helpers de `src/lib/fechas.ts` (America/Merida).
+- Diseño: `docs/handoff/` es la fuente de verdad. Clases de `bundle.css` y del `<helmet>` de los prototipos se
+  conservan literales; nada de Tailwind en pantallas nuevas.
 - Datos con TanStack Query; las query keys están centralizadas en `src/hooks/keys.ts`.
 - Roles y secciones: `src/routes/permisos.ts` es la fuente única para guards y menú.
 - `excel.ts` pesa ~400 kB: impórtalo con `await import()` al exportar.
@@ -35,10 +43,7 @@ Nada está mergeado a `main` todavía (cada deploy a producción en Netlify gast
 - Crear el primer admin con `scripts/crear-admin.mjs` (necesita la service_role key; correrlo en su máquina).
 
 ## Decisiones por confirmar con el usuario
-1. **Choque en la especificación:** "el comprador marca comprados" vs. "nadie modifica items de una compra cerrada".
-   Hoy es estricto: `comprado` solo se puede cambiar mientras la compra está abierta. Si la lista con checkboxes se usa
-   después de cerrar, habría que permitir `comprado` en la última compra cerrada (cambio en RLS + trigger).
-2. **Artículos repetidos:** el mismo producto pedido dos veces sale en dos líneas del WhatsApp/Excel. ¿Sumarlos?
-3. Decisiones tomadas sin preguntar (confirmar): no se puede cerrar una compra vacía; comprador/admin pueden leer
-   compras cerradas para volver a exportar (empleado solo ve la abierta); `admin-usuarios` tiene además `reactivar`;
-   el teléfono del proveedor es opcional; oxlint en vez de ESLint.
+1. (Resueltas por el handoff) los checks de la lista son locales y los productos repetidos se suman.
+2. Tomadas sin preguntar: catálogo en orden alfabético; "Cerrar sesión" en la pantalla de Enviado; login acepta
+   el primer nombre si es único; comprador/admin también pueden hacer pedidos; `admin-usuarios` tiene `reactivar`;
+   teléfono del proveedor opcional; oxlint en vez de ESLint.
