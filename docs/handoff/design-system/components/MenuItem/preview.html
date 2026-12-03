@@ -1,0 +1,12 @@
+<!-- @dsCard group="Menú" height=300 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>MenuItem — preview</title></head>
+<body>
+<div id="root" class="js-stack"></div>
+<script>
+  var J = window.Justos, R = React, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div',null,h(J.MenuItem,{name:'Pavo & brie',price:'$185',description:'Baguette del día, pavo horneado, queso brie, arúgula y mostaza de miel.',badge:h(J.Badge,null,'Favorito')}),h(J.MenuItem,{name:'Cochinita club',price:'$195',description:'Cochinita pibil, cebolla morada encurtida, aguacate, pan campesino.'}),h(J.MenuItem,{name:'Caprese',price:'$165',description:'Jitomate, mozzarella fresca, albahaca, pesto de la casa.',badge:h(J.Badge,{tone:'olive'},'Veggie')})));
+</script>
+</body>
+</html>

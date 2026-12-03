@@ -14,8 +14,8 @@ if (!SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY) {
   console.error('Faltan SUPABASE_URL y/o SUPABASE_SERVICE_ROLE_KEY en el entorno.')
   process.exit(1)
 }
-if (!nombre?.trim() || !/^\d{4,6}$/.test(pin ?? '')) {
-  console.error('Uso: node scripts/crear-admin.mjs "Nombre" <PIN de 4 a 6 dígitos>')
+if (!nombre?.trim() || !/^\d{6}$/.test(pin ?? '')) {
+  console.error('Uso: node scripts/crear-admin.mjs "Nombre" <PIN de 6 dígitos>')
   process.exit(1)
 }
 

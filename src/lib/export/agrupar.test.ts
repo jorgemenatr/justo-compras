@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import type { CompraItem, Producto, Proveedor } from '../tipos'
-import { agrupar, ETIQUETA_SIN_PROVEEDOR, nombreGrupo, prepararItems } from './agrupar'
+import type { Producto, Proveedor } from '../tipos'
+import { agrupar, ETIQUETA_SIN_PROVEEDOR, nombreGrupo, prepararItems, type ItemFuente } from './agrupar'
 import { abarrotes, carnes, item, verduras } from './fixtures'
 
 describe('agrupar', () => {
@@ -72,16 +72,14 @@ describe('prepararItems', () => {
     { id: 'prod-tom', nombre: 'Tomate saladet', unidad: 'kg', categoria: 'Verduras', proveedor_id: 'p-verd' },
   ] as Producto[]
   const base = {
-    compra_id: 'c1',
     comprado: false,
-    creado_en: '2026-12-03T15:00:00Z',
     nota: null,
     producto_id: null,
     proveedor_id: null,
     texto_libre: null,
     unidad: null,
     registrado_por: 'u1',
-  } satisfies Omit<CompraItem, 'id' | 'cantidad'>
+  } satisfies Omit<ItemFuente, 'id' | 'cantidad'>
 
   it('resuelve el producto, el proveedor y quién lo registró', () => {
     const [r] = prepararItems(

@@ -1,4 +1,4 @@
-import type { CompraItem, Perfil, Producto, Proveedor } from '../tipos'
+import type { Perfil, Producto, Proveedor } from '../tipos'
 
 /** Datos mínimos de un proveedor para exportar. */
 export type ProveedorExport = Pick<Proveedor, 'id' | 'nombre' | 'telefono_whatsapp'>
@@ -27,11 +27,28 @@ export const ETIQUETA_SIN_PROVEEDOR = 'Sin proveedor'
 const comparar = new Intl.Collator('es-MX', { sensitivity: 'base', numeric: true }).compare
 
 /**
- * Convierte las filas de compra_items en ItemExport, resolviendo producto,
+ * Fila de origen de un artículo. Hoy la arma la lista de compra a partir de
+ * pedido_items (sumados por proveedor + producto); texto_libre queda para
+ * artículos fuera del catálogo.
+ */
+export type ItemFuente = {
+  id: string
+  producto_id: string | null
+  texto_libre: string | null
+  proveedor_id: string | null
+  cantidad: number
+  unidad: string | null
+  nota: string | null
+  registrado_por: string
+  comprado: boolean
+}
+
+/**
+ * Convierte las filas de origen en ItemExport, resolviendo producto,
  * proveedor y quién lo registró a partir de los catálogos ya cargados.
  */
 export function prepararItems(
-  items: CompraItem[],
+  items: ItemFuente[],
   catalogos: {
     productos: Producto[]
     proveedores: Proveedor[]

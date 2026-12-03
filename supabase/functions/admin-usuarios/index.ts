@@ -1,6 +1,6 @@
 // Edge Function: admin-usuarios (solo rol admin)
 // Acciones (POST JSON):
-//   { accion: 'crear',       nombre, rol, pin }
+//   { accion: 'crear',       nombre, rol, pin, departamento? }
 //   { accion: 'cambiar_pin', user_id, pin }       -> también quita el bloqueo
 //   { accion: 'desactivar',  user_id }
 //   { accion: 'reactivar',   user_id }
@@ -13,9 +13,11 @@ const CORS = {
 }
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
-const PIN_RE = /^\d{4,6}$/
+const PIN_RE = /^\d{6}$/
 const ROLES = ['admin', 'empleado', 'comprador'] as const
 type Rol = (typeof ROLES)[number]
+const DEPARTAMENTOS = ['Cocina', 'Barra', 'Panadería', 'Meseros'] as const
+type Departamento = (typeof DEPARTAMENTOS)[number]
 
 // Duración del "ban" en Auth para usuarios desactivados (~100 años).
 const BAN_PERMANENTE = '876000h'
@@ -80,11 +82,15 @@ async function crear(body: Record<string, unknown>) {
   const nombre = typeof body.nombre === 'string' ? body.nombre.trim() : ''
   const rol = body.rol as Rol
   const pin = body.pin
+  const departamento = (body.departamento ?? null) as Departamento | null
 
   if (!nombre || nombre.length > 60) return json({ error: 'Nombre inválido' }, 400)
   if (!ROLES.includes(rol)) return json({ error: 'Rol inválido' }, 400)
+  if (departamento !== null && !DEPARTAMENTOS.includes(departamento)) {
+    return json({ error: 'Departamento inválido' }, 400)
+  }
   if (typeof pin !== 'string' || !PIN_RE.test(pin)) {
-    return json({ error: 'El PIN debe tener de 4 a 6 dígitos' }, 400)
+    return json({ error: 'El PIN debe tener 6 dígitos' }, 400)
   }
 
   // Email sintético: nunca se usa para mandar correos ni para password.
@@ -100,7 +106,9 @@ async function crear(body: Record<string, unknown>) {
   }
   const userId = creado.user.id
 
-  const { error: errorPerfil } = await admin.from('profiles').insert({ id: userId, nombre, rol })
+  const { error: errorPerfil } = await admin
+    .from('profiles')
+    .insert({ id: userId, nombre, rol, departamento })
   const { error: errorPin } = errorPerfil
     ? { error: null }
     : await admin.rpc('establecer_pin', { p_user_id: userId, p_pin: pin })
@@ -108,10 +116,14 @@ async function crear(body: Record<string, unknown>) {
   if (errorPerfil || errorPin) {
     console.error('crear perfil/pin', errorPerfil ?? errorPin)
     await admin.auth.admin.deleteUser(userId) // borra también el perfil (cascade)
+    // El login es por nombre: no puede haber dos personas con el mismo.
+    if (errorPerfil?.code === '23505') {
+      return json({ error: 'Ya existe un usuario con ese nombre. Agrega el apellido.' }, 409)
+    }
     return json({ error: 'No se pudo crear el usuario' }, 500)
   }
 
-  return json({ id: userId, nombre, rol }, 201)
+  return json({ id: userId, nombre, rol, departamento }, 201)
 }
 
 async function cambiarPin(body: Record<string, unknown>) {
@@ -120,7 +132,7 @@ async function cambiarPin(body: Record<string, unknown>) {
     return json({ error: 'Usuario inválido' }, 400)
   }
   if (typeof pin !== 'string' || !PIN_RE.test(pin)) {
-    return json({ error: 'El PIN debe tener de 4 a 6 dígitos' }, 400)
+    return json({ error: 'El PIN debe tener 6 dígitos' }, 400)
   }
 
   const { data: existe } = await admin.from('profiles').select('id').eq('id', user_id).maybeSingle()

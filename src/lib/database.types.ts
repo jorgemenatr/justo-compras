@@ -15,111 +15,6 @@ export type Database = {
   }
   public: {
     Tables: {
-      compra_items: {
-        Row: {
-          cantidad: number
-          compra_id: string
-          comprado: boolean
-          creado_en: string
-          id: string
-          nota: string | null
-          producto_id: string | null
-          proveedor_id: string | null
-          registrado_por: string
-          texto_libre: string | null
-          unidad: string | null
-        }
-        ComputedFields: never
-        Insert: {
-          cantidad: number
-          compra_id: string
-          comprado?: boolean
-          creado_en?: string
-          id?: string
-          nota?: string | null
-          producto_id?: string | null
-          proveedor_id?: string | null
-          registrado_por?: string
-          texto_libre?: string | null
-          unidad?: string | null
-        }
-        Update: {
-          cantidad?: number
-          compra_id?: string
-          comprado?: boolean
-          creado_en?: string
-          id?: string
-          nota?: string | null
-          producto_id?: string | null
-          proveedor_id?: string | null
-          registrado_por?: string
-          texto_libre?: string | null
-          unidad?: string | null
-        }
-        Relationships: [
-          {
-            foreignKeyName: "compra_items_compra_id_fkey"
-            columns: ["compra_id"]
-            isOneToOne: false
-            referencedRelation: "compras"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "compra_items_producto_id_fkey"
-            columns: ["producto_id"]
-            isOneToOne: false
-            referencedRelation: "productos"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "compra_items_proveedor_id_fkey"
-            columns: ["proveedor_id"]
-            isOneToOne: false
-            referencedRelation: "proveedores"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "compra_items_registrado_por_fkey"
-            columns: ["registrado_por"]
-            isOneToOne: false
-            referencedRelation: "profiles"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      compras: {
-        Row: {
-          cerrada_en: string | null
-          cerrada_por: string | null
-          creada_en: string
-          estado: Database["public"]["Enums"]["estado_compra"]
-          id: string
-        }
-        ComputedFields: never
-        Insert: {
-          cerrada_en?: string | null
-          cerrada_por?: string | null
-          creada_en?: string
-          estado?: Database["public"]["Enums"]["estado_compra"]
-          id?: string
-        }
-        Update: {
-          cerrada_en?: string | null
-          cerrada_por?: string | null
-          creada_en?: string
-          estado?: Database["public"]["Enums"]["estado_compra"]
-          id?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "compras_cerrada_por_fkey"
-            columns: ["cerrada_por"]
-            isOneToOne: false
-            referencedRelation: "profiles"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
       credenciales_pin: {
         Row: {
           actualizado_en: string
@@ -153,6 +48,120 @@ export type Database = {
           },
         ]
       }
+      pedido_items: {
+        Row: {
+          cantidad: number
+          creado_en: string
+          id: string
+          nota: string | null
+          pedido_id: string
+          posicion: number
+          producto_id: string
+          proveedor_id: string | null
+          quitado: boolean
+        }
+        ComputedFields: never
+        Insert: {
+          cantidad: number
+          creado_en?: string
+          id?: string
+          nota?: string | null
+          pedido_id: string
+          posicion: number
+          producto_id: string
+          proveedor_id?: string | null
+          quitado?: boolean
+        }
+        Update: {
+          cantidad?: number
+          creado_en?: string
+          id?: string
+          nota?: string | null
+          pedido_id?: string
+          posicion?: number
+          producto_id?: string
+          proveedor_id?: string | null
+          quitado?: boolean
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pedido_items_pedido_id_fkey"
+            columns: ["pedido_id"]
+            isOneToOne: false
+            referencedRelation: "pedidos"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "pedido_items_producto_id_fkey"
+            columns: ["producto_id"]
+            isOneToOne: false
+            referencedRelation: "productos"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "pedido_items_proveedor_id_fkey"
+            columns: ["proveedor_id"]
+            isOneToOne: false
+            referencedRelation: "proveedores"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      pedidos: {
+        Row: {
+          actualizado_en: string
+          aprobado_en: string | null
+          aprobado_por: string | null
+          comprado_en: string | null
+          creado_en: string
+          creado_por: string
+          departamento: Database["public"]["Enums"]["departamento"] | null
+          editado: boolean
+          estado: Database["public"]["Enums"]["estado_pedido"]
+          id: string
+        }
+        ComputedFields: never
+        Insert: {
+          actualizado_en?: string
+          aprobado_en?: string | null
+          aprobado_por?: string | null
+          comprado_en?: string | null
+          creado_en?: string
+          creado_por?: string
+          departamento?: Database["public"]["Enums"]["departamento"] | null
+          editado?: boolean
+          estado?: Database["public"]["Enums"]["estado_pedido"]
+          id?: string
+        }
+        Update: {
+          actualizado_en?: string
+          aprobado_en?: string | null
+          aprobado_por?: string | null
+          comprado_en?: string | null
+          creado_en?: string
+          creado_por?: string
+          departamento?: Database["public"]["Enums"]["departamento"] | null
+          editado?: boolean
+          estado?: Database["public"]["Enums"]["estado_pedido"]
+          id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pedidos_aprobado_por_fkey"
+            columns: ["aprobado_por"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "pedidos_creado_por_fkey"
+            columns: ["creado_por"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       productos: {
         Row: {
           activo: boolean
@@ -161,6 +170,7 @@ export type Database = {
           creado_en: string
           id: string
           nombre: string
+          paso: number
           proveedor_id: string | null
           unidad: string
         }
@@ -172,6 +182,7 @@ export type Database = {
           creado_en?: string
           id?: string
           nombre: string
+          paso?: number
           proveedor_id?: string | null
           unidad: string
         }
@@ -182,6 +193,7 @@ export type Database = {
           creado_en?: string
           id?: string
           nombre?: string
+          paso?: number
           proveedor_id?: string | null
           unidad?: string
         }
@@ -200,6 +212,7 @@ export type Database = {
           activo: boolean
           actualizado_en: string
           creado_en: string
+          departamento: Database["public"]["Enums"]["departamento"] | null
           id: string
           nombre: string
           rol: Database["public"]["Enums"]["rol_usuario"]
@@ -209,6 +222,7 @@ export type Database = {
           activo?: boolean
           actualizado_en?: string
           creado_en?: string
+          departamento?: Database["public"]["Enums"]["departamento"] | null
           id: string
           nombre: string
           rol?: Database["public"]["Enums"]["rol_usuario"]
@@ -217,6 +231,7 @@ export type Database = {
           activo?: boolean
           actualizado_en?: string
           creado_en?: string
+          departamento?: Database["public"]["Enums"]["departamento"] | null
           id?: string
           nombre?: string
           rol?: Database["public"]["Enums"]["rol_usuario"]
@@ -259,57 +274,70 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      cerrar_compra: {
-        Args: { p_compra_id: string }
+      aprobar_pedido: {
+        Args: { p_pedido_id: string }
         Returns: {
-          cerrada_en: string | null
-          cerrada_por: string | null
-          creada_en: string
-          estado: Database["public"]["Enums"]["estado_compra"]
+          actualizado_en: string
+          aprobado_en: string | null
+          aprobado_por: string | null
+          comprado_en: string | null
+          creado_en: string
+          creado_por: string
+          departamento: Database["public"]["Enums"]["departamento"] | null
+          editado: boolean
+          estado: Database["public"]["Enums"]["estado_pedido"]
           id: string
         }
         SetofOptions: {
           from: "*"
-          to: "compras"
+          to: "pedidos"
           isOneToOne: true
           isSetofReturn: false
         }
       }
-      empleados_para_login: {
-        Args: Record<PropertyKey, never>
-        Returns: {
-          id: string
-          nombre: string
-        }[]
-      }
+      enviar_pedido: { Args: { p_items: Json }; Returns: string }
       establecer_pin: {
         Args: { p_pin: string; p_user_id: string }
         Returns: undefined
       }
-      obtener_o_crear_compra_abierta: {
-        Args: Record<PropertyKey, never>
+      marcar_pedidos_comprados: {
+        Args: { p_pedido_ids: string[] }
+        Returns: number
+      }
+      ping: { Args: Record<PropertyKey, never>; Returns: string }
+      reabrir_pedido: {
+        Args: { p_pedido_id: string }
         Returns: {
-          cerrada_en: string | null
-          cerrada_por: string | null
-          creada_en: string
-          estado: Database["public"]["Enums"]["estado_compra"]
+          actualizado_en: string
+          aprobado_en: string | null
+          aprobado_por: string | null
+          comprado_en: string | null
+          creado_en: string
+          creado_por: string
+          departamento: Database["public"]["Enums"]["departamento"] | null
+          editado: boolean
+          estado: Database["public"]["Enums"]["estado_pedido"]
           id: string
         }
         SetofOptions: {
           from: "*"
-          to: "compras"
+          to: "pedidos"
           isOneToOne: true
           isSetofReturn: false
         }
       }
-      ping: { Args: Record<PropertyKey, never>; Returns: string }
       verificar_pin: {
         Args: { p_pin: string; p_user_id: string }
         Returns: Json
       }
+      verificar_pin_nombre: {
+        Args: { p_nombre: string; p_pin: string }
+        Returns: Json
+      }
     }
     Enums: {
-      estado_compra: "abierta" | "cerrada"
+      departamento: "Cocina" | "Barra" | "Panadería" | "Meseros"
+      estado_pedido: "enviado" | "aprobado" | "comprado"
       rol_usuario: "admin" | "empleado" | "comprador"
     }
     CompositeTypes: {
@@ -438,7 +466,8 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
-      estado_compra: ["abierta", "cerrada"],
+      departamento: ["Cocina", "Barra", "Panadería", "Meseros"],
+      estado_pedido: ["enviado", "aprobado", "comprado"],
       rol_usuario: ["admin", "empleado", "comprador"],
     },
   },
