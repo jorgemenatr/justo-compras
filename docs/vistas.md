@@ -24,8 +24,13 @@ src/
 │  │  ├─ logica.ts (+test)  # búsqueda sin acentos, agrupar carrito, textos (renderVals)
 │  │  ├─ PedidoProvider     # carrito (localStorage por usuario), búsqueda, hoja, toast/bump
 │  │  ├─ BuscarPage, HojaCantidad, CarritoPage, EnviadoPage, Iconos
-│  └─ comprador/            # flujo 2 (pendiente)
+│  └─ comprador/            # flujo 2 (comprador)
+│     ├─ comprador.css      # <helmet> del prototipo con alcance .jc-frame (su .fade/.icb difieren)
+│     ├─ logica.ts (+test)  # estados de tarjeta, lista sumada por proveedor + producto
+│     ├─ PedidosPage        # acordeón, − / +, proveedor, quitar/deshacer, aprobar/reabrir
+│     ├─ ListaPage          # lista por proveedor, checks (useChecks → localStorage), terminar
 ├─ hooks/usePedido.ts       # useCatalogoPedido, useEnviarPedido
+├─ hooks/useComprador.ts    # usePedidosDelDia (cada 20 s), cambios optimistas, aprobar/reabrir/terminar
 └─ routes/                  # /login, /pedido(/carrito|/enviado), /pedidos, /catalogo, /usuarios
 ```
 
@@ -59,8 +64,8 @@ src/
 
 1. ✅ Design system (tokens, bundle.css, 5 componentes).
 2. ✅ Flujo 1 · empleado: login → buscar → hoja de cantidad → agregado (toast + bump) → carrito → enviado.
-3. Flujo 2 · comprador: pedidos del día (acordeón, editar/quitar/deshacer, aprobar/reabrir, avance) →
-   lista de compra por proveedor (checks en localStorage, "Compra completa").
+3. ✅ Flujo 2 · comprador: pedidos del día (acordeón, editar/quitar/deshacer, aprobar/reabrir, avance) →
+   lista de compra por proveedor (checks en localStorage, "Compra completa") → terminar compra.
 4. Exportar la lista: WhatsApp por proveedor y Excel (adaptar `src/lib/export/` a la lista sumada;
    `prepararItems` ya recibe un `ItemFuente` genérico). Al terminar: `marcar_pedidos_comprados`.
 5. Admin con el mismo sistema: usuarios (con departamento), productos (con paso), proveedores.
@@ -74,6 +79,8 @@ src/
 - Usuarios, todos con PIN `123456`: Ana López (Cocina), Luis Pech (Panadería), Marco Chan (Barra),
   Sofía Canul (Meseros) y "Comprador Demo". Se crearon con SQL directo; `scripts/crear-usuarios-demo.mjs`
   hace lo mismo con la Admin API. **Bórralos o cámbiales el PIN antes de usar la app de verdad.**
+- `supabase/demo-pedidos.sql`: borra todos los pedidos y crea los 4 del prototipo del comprador con
+  fecha de hoy (Ana, Luis, Marco, Sofía). Útil para volver a probar el flujo 2.
 
 ## Desviaciones del prototipo (a propósito)
 
@@ -83,3 +90,10 @@ src/
 - "Cerrar sesión" como link discreto en la pantalla de Enviado (el prototipo no tiene dónde salir).
 - El carrito sobrevive a una recarga (localStorage por usuario).
 - Escape cierra la hoja; `prefers-reduced-motion` apaga las animaciones.
+- Flujo 2: "Terminar compra" al final de la lista (pide confirmación; los aprobados pasan a `comprado`
+  y los checks se borran). Es primario cuando todo está marcado, secundario si falta algo.
+- Flujo 2: links discretos al final de Pedidos ("Hacer un pedido", "Cerrar sesión"; el admin además
+  ve "Catálogo" y "Usuarios"). Estados de carga, vacío ("No hay pedidos por revisar") y error.
+- Flujo 2: fecha y hora reales en Mérida ("Hoy · 9:12 a. m.", "Ayer", "lun 30 nov"); pedidos del más
+  antiguo al más nuevo; la lista se refresca sola cada 20 s.
+- Tarjetas con `flex:none`: en el prototipo, al abrir un pedido largo las demás se encogían.

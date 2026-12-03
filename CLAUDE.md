@@ -9,7 +9,8 @@ y, cuando exista, `docs/vistas.md` (Parte 2: vistas y design system).
 - [ ] Fase 3 — vistas (rama `claude/serene-archimedes-02czcn`, sale de `fase-2-export`). Ver `docs/vistas.md`.
   - [x] Design system portado (`src/components/justos`, `src/styles`).
   - [x] Flujo 1 · empleado (login nombre+PIN, buscar, hoja, carrito, enviado) contra Supabase.
-  - [ ] Flujo 2 · comprador. [ ] Exportar lista (WhatsApp/Excel). [ ] Admin.
+  - [x] Flujo 2 · comprador (pedidos del día, editar/aprobar, lista de compra, terminar).
+  - [ ] Exportar lista (WhatsApp/Excel). [ ] Admin.
 - [ ] Fase 4 — PWA, `netlify.toml`, `keep-alive.yml`, README de setup.
 
 Nada está mergeado a `main` todavía (cada deploy a producción en Netlify gasta créditos).
@@ -20,7 +21,8 @@ Nada está mergeado a `main` todavía (cada deploy a producción en Netlify gast
   `pedidos` reemplazó compras/compra_items por pedidos/pedido_items (modelo del handoff de diseño).
   Cualquier cambio de esquema va como migración NUEVA, en el repo y aplicada al proyecto.
 - Seed aplicado: datos de los prototipos (5 proveedores sin teléfono, 16 productos).
-- Usuarios demo con PIN 123456: Ana López, Luis Pech, Marco Chan, Sofía Canul (empleados) y Comprador Demo.
+- Usuarios demo con PIN 123456: Ana López, Luis Pech, Marco Chan, Sofía Canul (empleados), Comprador Demo y
+  Jorge Domínguez (compradores). `supabase/demo-pedidos.sql` recrea los 4 pedidos del prototipo.
 - Edge Functions desplegadas: `login-pin` (verify_jwt=false; recibe `{ nombre, pin }`) y `admin-usuarios`
   (verify_jwt=true; PIN de 6 dígitos, acepta `departamento`, 409 si el nombre ya existe).
 - Security advisors en cero. Volver a correrlos después de cada migración.

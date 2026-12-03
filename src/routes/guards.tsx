@@ -28,8 +28,8 @@ export function RequireAuth({ children }: { children?: ReactNode }) {
 }
 
 /** Exige que el rol del usuario pueda entrar a la sección; si no, regresa al inicio. */
-export function RequireRol({ seccion, children }: { seccion: Seccion; children: ReactNode }) {
+export function RequireRol({ seccion, children }: { seccion: Seccion; children?: ReactNode }) {
   const { perfil } = useAuth()
   if (!puedeEntrar(perfil?.rol, seccion)) return <Navigate to={rutaInicial(perfil?.rol)} replace />
-  return children
+  return children ?? <Outlet />
 }

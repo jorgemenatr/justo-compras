@@ -2,6 +2,7 @@ import { createBrowserRouter, Navigate } from 'react-router'
 import { UsuariosPage } from '../features/admin/UsuariosPage'
 import { LoginPage } from '../features/auth/LoginPage'
 import { CatalogoPage } from '../features/catalogo/CatalogoPage'
+import { ListaPage } from '../features/comprador/ListaPage'
 import { PedidosPage } from '../features/comprador/PedidosPage'
 import { BuscarPage } from '../features/pedido/BuscarPage'
 import { CarritoPage } from '../features/pedido/CarritoPage'
@@ -34,16 +35,18 @@ export const router = createBrowserRouter([
         ],
       },
       {
+        // Flujo 2 · pantallas completas.
+        path: 'pedidos',
+        element: <RequireRol seccion={SECCIONES.pedidos} />,
+        children: [
+          { index: true, element: <PedidosPage /> },
+          { path: 'lista', element: <ListaPage /> },
+        ],
+      },
+      {
+        // Pantallas de admin provisionales (Tailwind) hasta rediseñarlas.
         element: <Layout />,
         children: [
-          {
-            path: 'pedidos',
-            element: (
-              <RequireRol seccion={SECCIONES.pedidos}>
-                <PedidosPage />
-              </RequireRol>
-            ),
-          },
           {
             path: 'catalogo',
             element: (
