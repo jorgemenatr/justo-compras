@@ -1,0 +1,11 @@
+@import 'tailwindcss';
+
+/* Los tokens del design system se definirán aquí con @theme. */
+
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  @apply bg-slate-50 text-slate-900 antialiased;
+}
